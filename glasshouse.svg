@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="background:#143d35" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><g id="spray">
+<path d="M0 0Q-32 -85 11 -192" fill="none" stroke="currentColor" stroke-width="2"/>
+<path fill="currentColor" d="M-6 -27Q-59 -40 -65 -94Q-16 -79 -6 -27M-12 -63Q-61 -105 -49 -145Q-6 -113 -12 -63M-9 -115Q-38 -149 -25 -184Q-2 -153 -9 -115M4 -170Q-1 -208 31 -228Q31 -195 4 -170M-9 -47Q6 -104 54 -106Q35 -64 -9 -47M-11 -91Q12 -149 53 -147Q27 -105 -11 -91M-4 -134Q12 -178 43 -182Q31 -152 -4 -134"/>
+</g></defs>
+<circle cx="202" cy="106" r="88" fill="none" stroke="#b5af78"/><circle cx="202" cy="106" r="81" fill="#e2be80"/>
+<use href="#spray" transform="translate(127 260) rotate(-25)" color="#678878"/>
+<use href="#spray" transform="translate(231 247) rotate(31) scale(1.28)" color="#477260"/>
+<use href="#spray" transform="translate(194 234) rotate(-8) scale(.96)" color="#163f36"/>
+<use href="#spray" transform="translate(317 273) rotate(12)" color="#0d312d"/>
+</svg>

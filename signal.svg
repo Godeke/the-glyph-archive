@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="background:#192c41" viewBox="0 0 450 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs><pattern id="sky" patternUnits="userSpaceOnUse" width="117" height="79"><g fill="#eddfbd"><circle cx="9" cy="16" r="1.2"/><circle cx="64" cy="48" r="1"/><circle cx="24" cy="53" r=".7"/><circle cx="90" cy="8" r="1.3"/></g></pattern></defs>
+<path fill="url(#sky)" d="M30 0H450V260H30Z"/>
+<g transform="translate(256 128)" fill="none" stroke="#d1b57b">
+<circle r="102"/><circle r="97" stroke-dasharray="1 6"/><circle r="63"/>
+<ellipse rx="165" ry="42" transform="rotate(-26)"/><ellipse rx="165" ry="42" transform="rotate(26)"/>
+<ellipse rx="42" ry="161"/>
+<path d="M-62 0H62M0 -62V62M-85 85L85 -85M-85 -85L85 85" opacity=".5"/>
+<circle r="32" fill="#efc783"/><circle cx="10" cy="-6" r="27" fill="#192c41" stroke="none"/>
+<circle cx="-91" cy="46" r="11" fill="#82b4b0"/><circle cx="91" cy="46" r="11" fill="#a9bc7d"/><circle cy="-102" r="11" fill="#d18b63"/>
+</g></svg>

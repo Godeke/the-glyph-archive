@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllable workshop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#163438;font:16px/1.45 "Segoe UI",sans-serif}main{max-width:1080px;margin:auto;padding:32px 22px}h1,h2,p{margin:0 0 12px}h1,h2,strong{font:normal 42px Georgia}h2{font-size:27px;margin-top:26px}small,label{font:bold 12px "Segoe UI";letter-spacing:1.5px;text-transform:uppercase;color:#986044}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d6d5c8;border:1px solid #d6d5c8}button,article{font:inherit;color:inherit;padding:14px;background:#fffdf7;text-align:center;border:0}button{cursor:pointer}button:hover,button:focus-visible{background:#e5f1eb}button svg{display:block;margin:auto;width:100%;height:136px}strong{font-size:23px;display:block}span{color:#546867;font:17px "Segoe UI",sans-serif}
+.edit{display:flex;align-items:center;gap:30px;padding:20px;background:#e6eee8;margin:20px 0}.edit svg{width:200px;height:210px}select{font:18px "Segoe UI";color:inherit;padding:6px;background:#fffdf7;border:1px solid #bfc9c0;border-radius:5px;margin:4px 2px 10px 0}#parts{flex:1}#keys{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}article{padding:10px 4px;font-size:14px}article svg{display:block;height:70px;margin:auto}#keys small{letter-spacing:0}#tip{color:#825139}
+@media(max-width:680px){section{grid-template-columns:repeat(2,1fr)}.edit{flex-direction:column;gap:5px}main{padding:15px}button svg{height:112px}}
+
+nav{display:flex;gap:6px;margin-bottom:18px}
+nav button{padding:8px 20px;border:1px solid #bfc9c0;border-radius:30px}
+nav [aria-pressed=true]{background:#254938;color:white}
+.floral{background:#f4f1e4;color:#234733}
+.floral section{background:#d3cfb8}
+.floral button:not([aria-pressed]),.floral article{background:#fffcf0}
+.floral #gallery button:hover{background:#edf0da}
+.floral #gallery svg{height:160px}
+.floral strong{font-style:italic;color:#305039}
+.floral #gallery span{font-size:15px;color:#866641}
+nav{flex-wrap:wrap}
+.stone{background:#f4ede1;color:#392b21}
+.stone section{background:#958067}
+.stone #gallery button,.stone article{
+ background-color:#d9c3a3;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='240'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.33' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23s)' opacity='.52' d='M0 0H250V240H0Z'/%3E%3C/svg%3E"),linear-gradient(145deg,#efdbb97a,#ac8e6733);
+ box-shadow:inset 1px 1px #fff4dc80,inset -1px -1px #72533444}
+.stone #gallery button:hover,.stone #gallery button:focus-visible{background-color:#f6e2bd}
+.stone svg{filter:drop-shadow(1px 1.5px 0 #fff1d7)}
+.stone #gallery svg{height:154px}
+.stone #gallery strong{font:600 16px Georgia;text-transform:uppercase;letter-spacing:.14em;margin:8px 0 3px}
+.stone #gallery span{font-size:16px;color:#51402e}
+.stone .edit{background:#e5d8c2}
+.stone nav [aria-pressed=true]{background:#503923}
+#keys,#vowels{grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}
+article b{font:600 19px "Segoe UI",sans-serif}
+article small{display:block;margin:4px 0;letter-spacing:0}
+article em{display:block;font:italic 17px Georgia;margin:4px auto}
+#controls select{max-width:24%;padding:5px 2px;font-size:16px}
+@media(max-width:900px){#controls select{max-width:none;width:45%}}
+#parts{min-width:0;width:100%}
+#sentence{font:21px Georgia;color:inherit;width:100%;resize:vertical;padding:14px;background:#fffdf7;border:1px solid #a99e88;border-radius:5px;margin-top:6px}
+.rowhead,#settings{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#settings{margin:6px 0 14px}
+#summary{font-size:14px;overflow-wrap:anywhere}.error{color:#9d351a}
+#results{background:#fffdf7;border:1px solid #cdc4af}
+#results>div{padding:9px 18px;border-bottom:1px solid #ded7c7}
+#results button,.reading button{padding:5px 12px;color:white;background:#345349;border-radius:4px;font-size:14px}
+#results button:disabled{opacity:.4;cursor:default}
+.strip{overflow:auto}.strip>svg{display:block;max-width:100%;height:auto}
+@media(max-width:680px){.strip>svg{max-width:none}}
+details{padding:12px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0;font-size:15px}
+#readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.reading{background:#fffdf7;padding:10px;overflow-wrap:anywhere}
+.reading select{font-size:15px;max-width:100%}
+.reading form{display:flex;gap:6px;margin-top:6px}
+.reading input{min-width:0;flex:1;padding:5px;font:14px monospace}
+#marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px}
+#marks div{background:#fffdf7;text-align:center;padding:8px;font-size:14px}
+#marks svg{display:block;height:62px;margin:auto}
+#numberKey{background:#fffdf7;padding:0 14px}
+#numberKey>div{padding:10px 0;border-bottom:1px solid #d9d2bf}
+.digits{display:grid;grid-template-columns:repeat(10,1fr);text-align:center}
+.digits svg{display:block;width:100%;max-width:58px;margin:auto}
+.digits b{font:16px Georgia}
+@media(max-width:620px){.digits{grid-template-columns:repeat(5,1fr);row-gap:12px}}
+#mathKey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+#mathKey div{background:#fffdf7;text-align:center;padding:10px 3px;font-size:14px}
+#mathKey svg{display:block;height:54px;margin:0 auto 5px}
+@media(max-width:700px){#mathKey{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<link rel="icon" href="seal.svg"><link rel="stylesheet" href="archive.css"><main><div class="jump" ><a href="index.html#puzzles" aria-label="Puzzle archive"><img src="seal.svg" alt=""><span>Archive</span></a><div role="navigation" aria-label="Page sections" class="jump-links"><a href="#translate">Translator</a><a href="#symbols">Symbols</a><a href="#examples">Examples</a><a href="#builder">Builder</a><a href="#consonants">Consonants</a><a href="#vowels-title">Vowels</a></div><span class="site-state"></span></div>
+<small id="translate">Phonetic script studies</small>
+<h1>Syllable workshop</h1>
+<nav><button id="classic" onclick="choose('orbital')">Orbital</button><button id="leaf" onclick="choose('wildleaf')">Wildleaf</button><button id="cut" onclick="choose('carved')">Carved</button></nav>
+<label for="sentence">English text</label>
+<textarea id="sentence" rows="2" spellcheck="false">3 + 2 = 5.   6 ÷ 2 = 3.   4 < 7.</textarea>
+<div id="settings"><span id="summary" aria-live="polite"></span><label><input type="checkbox" id="spoken"> Spell out operators</label><label><input type="checkbox" id="compare" checked> Compare all three scripts</label></div>
+<div id="results"></div>
+<details id="pronunciations"><summary>Pronunciations and syllable breaks</summary>
+<p>Each word starts with its first CMUdict reading. Choose alternatives separately for repeated words. To supply a missing reading, enter space-separated CMUdict phones and apply. Clear the field to reset. A question mark holds a missing word’s place until it can be exported.</p>
+<p>Dots separate syllables. The translator assigns the longest common English onset to the following vowel. To set your own breaks, separate syllables with periods, as in <code>P AH1 Z . AH0 L</code>. Each part needs one vowel.</p>
+<div id="readings"></div></details>
+<details id="symbols" open><summary>Mathematical operators</summary>
+<p>Follow the counters from left to right. Addition brings two paths together. Subtraction splits them. Multiplication repeats a row, and division separates the counters into equal groups. The higher end of a balance marks the larger value. A bar below a comparison allows equality.</p>
+<div id="mathKey"></div>
+<p>Choose a script above to change the key. Check <b>Spell out operators</b> to write the phrases below each sign with syllable glyphs. A separate sign before a numeral has a dot above for positive or below for negative. In words, these become <i>positive</i> and <i>negative</i>.</p>
+<p>Type <code>+ - * ÷ = != &lt; &gt; &lt;= &gt;= ^ %</code>. Use <code>6/2</code> for a stacked fraction or <code>6 / 2</code> for division. Use <code>×</code> or <code>*</code> for multiplication. The translator writes expressions without evaluating them.</p>
+</details>
+<details id="numberGuide"><summary>Numbers and fractions</summary>
+<p>Read from left to right in base ten. Each capped bar holds one digit. Count the strokes above it and add five if a shape hangs below. An empty bar is zero.</p>
+<div id="numberKey"></div>
+<p>Read stacked numbers as fractions, with the numerator on top. Type <b>3/4</b>, <b>¾</b> or <b>0.75</b> for the same glyphs. A decimal becomes a reduced fraction or mixed number. An explicit fraction like <b>6/8</b> keeps its digits, as does a code like <b>007</b>.</p>
+</details>
+<details id="markGuide"><summary>Punctuation key</summary>
+<p>A vertical bar ends a thought. A rising stroke asks a question. A short low dash pauses the voice. Choose a script above to change the key.</p>
+<div id="marks"></div>
+<p>Use three periods for an ellipsis or two hyphens for a long dash. Straight quotes are paired automatically. Apostrophes inside words stay with the dictionary spelling. Other symbols keep their original form.</p>
+</details>
+<h2 id="examples">Example syllables</h2>
+<p id="description"></p>
+<p>Read down the glyph. On each branch, read from left to right. Select an example to take it apart.</p>
+<section id="gallery"></section>
+<h2 id="builder">Build a syllable</h2>
+<div class="edit"><div id="preview"></div><div id="parts"><div id="controls"></div><p id="tip"></p><input type="checkbox" id="color" checked> <label for="color">Highlight vowel and voicing</label></div></div>
+<p>Empty positions close up. Try any combination, including sounds that never occur together in English.</p>
+<h2 id="consonants">Consonants · 24</h2>
+<p>Examples use American English. The codes follow <a href="https://github.com/cmusphinx/cmudict/blob/master/cmudict.phones">CMUdict</a>. Each affricate takes one position, so /tʃ/ in <i>chip</i> fits on a single stem.</p>
+<p>The tip shows where the sound is made. A bare stem marks a stop, a slash marks friction, and a crossbar marks a nasal. Two slashes mark an affricate. A bent arm marks /l/ and a reverse slash marks an approximant. A dot to the right adds voicing. The lower branches flip vertically.</p>
+<section id="keys"></section>
+<h2 id="vowels-title">Vowels · 15 categories and 2 reduced forms</h2>
+<p>Use separate marks for <i>cot</i> and <i>caught</i>. AH0 and ER0 get reduced forms in unstressed syllables. Primary and secondary stress share a glyph. The first vowel in <i>about</i> is /ə/ and the last in <i>letter</i> is /ɚ/.</p>
+<p id="vowelNote">Inside the vowel outline, the short dash moves with tongue height and frontness. A line ending in a dot traces a glide. These positions are a simplified puzzle key for American English.</p>
+<p>Paired marks distinguish /i/ and /u/ from /ɪ/ and /ʊ/. A lone dot beside the Carved spine or inside the other vowel shapes marks /ə/. A hook adds the r sound to /ʌ/ or /ə/ for this script’s two ER forms.</p>
+<section id="vowels"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const ink='#163438'
+const tips={
+ throat:'M-9 -36H9M-6 -28H6',
+ palate:'M-10 -30L0 -38H10',
+ 'lips + back':'M-10 -29L0 -38L10 -29M-8 -29H8',
+ lips:'M-7 -31a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M0 -24V-23',
+ teeth:'M-9 -36L0 -26L9 -36',
+ ridge:'M-9 -33H9',
+ back:'M-10 -26L0 -35L10 -26',
+ 'lip + teeth':'M-9 -34Q-9 -23 0 -23T9 -34',
+ 'behind ridge':'M-10 -27Q0 -44 10 -27M0 -35V-25'
+}
+const sounds={}
+function pair(a,b,place,kind='stop'){
+ if(a)sounds[a]=[place,kind,false]
+ sounds[b]=[place,kind,true]
+}
+pair('p','b','lips');pair('t','d','ridge');pair('k','ɡ','back')
+pair('f','v','lip + teeth','fricative');pair('θ','ð','teeth','fricative')
+pair('s','z','ridge','fricative');pair('ʃ','ʒ','behind ridge','fricative')
+pair('','m','lips','nasal');pair('','n','ridge','nasal');pair('','ŋ','back','nasal')
+pair('','l','ridge','lateral')
+pair('tʃ','dʒ','behind ridge','affricate')
+sounds.h=['throat','fricative',false]
+pair('','ɹ','ridge','approximant')
+pair('','j','palate','approximant')
+pair('','w','lips + back','approximant')
+const vowels={
+ 'i':[-8,-10],'ɪ':[-8,-10],'eɪ':[-10,2,-10,-11],'ɛ':[-10,0],'æ':[-8,10],
+ 'ɑ':[8,10],'ɔ':[10,0],'oʊ':[10,2,10,-11],'ʊ':[8,-10],'u':[8,-10],
+ 'ʌ':[0,4],'ə':[0,0],'ɝ':[0,4],'ɚ':[0,0],
+ 'aɪ':[2,12,-10,-10],'aʊ':[-2,12,10,-10],'ɔɪ':[11,5,-10,-10]
+}
+// Reference words and the dictionary codes are shared by all renderers.
+const key={
+ p:['P','pin'],b:['B','bin'],t:['T','tin'],d:['D','din'],k:['K','coat'],ɡ:['G','goat'],
+ f:['F','fan'],v:['V','van'],θ:['TH','thin'],ð:['DH','this'],s:['S','sip'],z:['Z','zip'],
+ ʃ:['SH','ship'],ʒ:['ZH','vision'],'tʃ':['CH','chip'],'dʒ':['JH','jam'],h:['HH','hat'],
+ m:['M','map'],n:['N','nap'],ŋ:['NG','sing'],l:['L','lip'],ɹ:['R','red'],j:['Y','yes'],w:['W','wet'],
+ i:['IY','beat'],ɪ:['IH','bit'],eɪ:['EY','bait'],ɛ:['EH','bet'],æ:['AE','bat'],
+ ɑ:['AA','cot'],ɔ:['AO','caught'],oʊ:['OW','boat'],ʊ:['UH','book'],u:['UW','boot'],
+ ʌ:['AH1/2','cut'],ə:['AH0','about'],ɝ:['ER1/2','bird'],ɚ:['ER0','letter'],
+ aɪ:['AY','bite'],aʊ:['AW','bout'],ɔɪ:['OY','boy']
+}
+// Strings are shorthand for the gallery. Explicit arrays preserve adjacent /t/ + /ʃ/.
+const phones=seq=>Array.isArray(seq)?seq:seq.match(/tʃ|dʒ|./gu)||[]
+const words=[
+ ['cat','k','æ','t'],['cad','k','æ','d'],['kit','k','ɪ','t'],['cap','k','æ','p'],
+ ['pat','p','æ','t'],['bat','b','æ','t'],['mat','m','æ','t'],['sat','s','æ','t'],
+ ['eye','','aɪ',''],['night','n','aɪ','t'],['spin','sp','ɪ','n'],['splints','spl','ɪ','nts'],
+ ['cheap','tʃ','i','p'],['jeep','dʒ','i','p'],['hoot','h','u','t'],['root','ɹ','u','t'],
+ ['yoke','j','oʊ','k'],['woke','w','oʊ','k'],['cow','k','aʊ',''],['bird','b','ɝ','d'],
+ ['cot','k','ɑ','t'],['caught','k','ɔ','t'],['chair','tʃ','ɛ','ɹ'],['judge','dʒ','ʌ','dʒ']
+]
+const path=d=>'<path d="'+d+'"/>'
+const dot=(x,y,c,r=3.6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="none"/>'
+// Wildleaf uses closed ink contours for the broad and fine sides of each stroke.
+let style="carved"
+const green='#20412e'
+function brush(d,c=green){
+ return '<path stroke="none" fill="'+c+'" fill-rule="evenodd" d="'+d+'"/>'
+}
+const buds={
+ throat:'M-12 -34Q-4 -44 12 -37Q4 -33 -12 -34Z M-9 -26Q-5 -34 9 -29Q5 -25 -9 -26Z',
+ palate:'M-13 -26Q-5 -44 13 -39Q6 -34 0 -35Z',
+ 'lips + back':'M-13 -26L1 -43L13 -26Q0 -21 -13 -26Z M-7 -29Q0 -27 7 -29L1 -37Z',
+ lips:'M0 -23C-15 -30 -5 -43 10 -45C6 -38 14 -27 0 -23Z M0 -25Q9 -30 7 -41Q-5 -35 0 -25Z',
+ ridge:'M-14 -30C-7 -43 7 -31 14 -39C10 -25 -6 -37 -14 -30Z',
+ back:'M-14 -23Q-11 -36 2 -41Q3 -31 14 -27Q3 -26 0 -35Q-4 -26 -14 -23Z',
+ teeth:'M-12 -39Q-3 -37 0 -29Q4 -39 13 -41Q7 -32 0 -25Q-11 -29 -12 -39Z',
+ 'lip + teeth':'M-11 -43C-17 -19 9 -22 13 -36C3 -28 -9 -29 -11 -43Z',
+ 'behind ridge':'M-13 -25C-14 -43 10 -48 13 -27C4 -40 -6 -40 -13 -25Z'
+}
+const veins={
+ affricate:'M-11 -13Q-6 -22 10 -26Q4 -19 -11 -13Z M-11 -4Q-6 -13 10 -17Q5 -10 -11 -4Z',
+ approximant:'M-11 -24Q1 -22 5 -13Q-2 -13 -11 -24Z',
+ stop:'',
+ nasal:'M-12 -15Q-5 -22 9 -17Q4 -12 -12 -15Z',
+ fricative:'M-11 -8Q-6 -19 10 -24Q5 -15 -11 -8Z',
+ lateral:'M0 -13Q-16 -10 -11 -25Q-8 -18 0 -17Z'
+}
+function sprig(s,c){
+ const [place,kind,voice]=sounds[s]
+ const y={throat:37,palate:37,"lips + back":39,lips:24,ridge:34,back:37,teeth:27,'lip + teeth':27,'behind ridge':39}[place]
+ return brush('M-1.5 1C6 -12 -9 -18 0 -'+(y+1)+'L2 -'+y+'C-3 -19 10 -11 1.5 1Z')+brush(buds[place])+brush(veins[kind])+(voice?dot(10,-8,c===ink?green:c,3.8):'')
+}
+function seed(v,c){
+ const [x,y,u,w]=vowels[v].map(n=>n*0.8)
+ const shell=brush('M0 -24C-30 -15 -32 10 0 24C30 15 32 -10 0 -24Z M0 -22C21 -10 26 8 0 22C-21 10 -26 -8 0 -22Z',c)
+ const special=central(v,c,true)
+ if(special)return shell+special
+ const inside=u==null?brush('M'+(x-6)+' '+(y+2)+'q4 -8 12 -4q-4 7 -12 4Z',c):
+ '<path stroke="'+c+'" stroke-width="3" d="M'+x+' '+y+'Q'+(x+3)+' '+(y-7)+' '+u+' '+w+'"/>'+dot(u,w,c,4)
+ const twin=paired(v)?brush('M'+(x-6)+' 2q4 -8 12 -4q-4 7 -12 4Z',c):''
+ return shell+inside+twin
+}
+function canopy(seq,side,c){
+ return '<g transform="scale(1 '+side+') translate(0 -23)">'+[...seq].map((s,i)=>{
+   const x=(i-(seq.length-1)/2)*31
+   const y=seq.length===1?0:9-Math.abs(x)*0.23
+   const d=Math.abs(x)
+   const join=x===0 ? (y?brush('M-2 1L-1 -10H1L2 1Z'):'') :
+     '<g transform="scale('+Math.sign(x)+' 1)">'+
+     brush(`M-1 1 C6 -7 ${d-1} 1 ${d-1} ${-y-2} L${d+1} ${-y-1} C${d+1} 4 9 -2 1 1Z`)+'</g>'
+   return join+'<g transform="translate('+x+' '+(-y)+')">'+sprig(s,c)+'</g>'
+ }).join('')+'</g>'
+}
+// A single inclined cut connects the two consonant rows.
+// A vowel's horizontal notch is anchored at the height of its tongue position.
+const stoneInk='#38271c'
+const paired=v=>v==='i'||v==='u'
+function central(v,c,leaf=false){
+ const dash=leaf?brush('M-8 4Q-1 -5 7 1Q2 7 -8 4Z',c):path('M-5 4H5')
+ const hook=leaf?brush('M-7 -7Q4 -7 8 -15Q10 0 -7 -7Z',c):path('M-5 -5H6V-12')
+ if(v==='ə')return dot(0,0,c,4)
+ if(v==='ɝ')return dash+hook
+ if(v==='ɚ')return dot(0,4,c,4)+hook
+ return ''
+}
+function notch(v,c){
+ const [x,y,u]=vowels[v]
+ const glides={'aʊ':[20,-10,2,11],'oʊ':[19,-11,16,8],'aɪ':[-20,-10,0,11],'eɪ':[-19,-11,-16,8],'ɔɪ':[-19,-8,18,8]}
+ let mark
+ if(['ə','ɝ','ɚ'].includes(v)){
+   const hook=path('M3 -6H16V-13')
+   mark=v==='ɝ'?path('M-16 5H9'):dot(-13,4,c,4)
+   if(v!=='ə')mark+=hook
+ }else if(v==='ʌ'){
+   mark=path('M-13 0H13')
+ }else if(u===undefined){
+   // The primary cut turns toward the vowel height. Its shorter twin stays flat.
+   const side=Math.sign(x),level=Math.sign(y)
+   const h=level*6
+   const tip=level?'v'+level*9:''
+   mark=path(`M${-h/2} ${h}h${side*25}${tip}`)
+   if(paired(v))mark+=path(`M${-(h+10)/2} ${h+10}h${side*16}`)
+ }else{
+   const [endX,endY,startX,startY]=glides[v]
+   mark=path(`M${startX} ${startY}L${endX} ${endY}`)+dot(endX,endY,c,4)
+ }
+ return '<g stroke="'+c+'">'+path('M-10 20L10 -20')+mark+'</g>'
+}
+const cutTips={
+ throat:'M-10 -37H10M-6 -28H6',
+ palate:'M-10 -29L0 -38H10',
+ 'lips + back':'M-10 -27L0 -38L10 -27H-10',
+ lips:'M-10 -39L0 -28L10 -39',
+ teeth:'M0 -29L11 -39',
+ ridge:'M-10 -34H10',
+ back:'M-11 -26L0 -37L11 -26',
+ 'lip + teeth':'M-11 -39L0 -29',
+ 'behind ridge':'M-10 -28L-5 -36H5L10 -28'
+}
+function branch(s,c){
+ if(style==="wildleaf")return sprig(s,c)
+ const [place,kind,voice]=sounds[s]
+ const stem={throat:36,palate:38,"lips + back":29,lips:24,teeth:26,ridge:33,back:35,'lip + teeth':23,'behind ridge':35}[place]
+ const mark={affricate:'M-7 -15L7 -24M-7 -6L6 -15',approximant:'M-9 -23L3 -14',stop:'',fricative:'M-7 -11L7 -20',nasal:'M-7 -16H7',lateral:'M0 -14H-8V-21'}[kind]
+ if(style==='carved'){
+   const depth={throat:37,palate:38,"lips + back":27,lips:28,teeth:29,ridge:34,back:37,'lip + teeth':29,'behind ridge':36}[place]
+   return path('M0 0V-'+depth+cutTips[place]+mark)+(voice?dot(10,-8,c===ink?stoneInk:c,3.4):'')
+ }
+ return path('M0 0V-'+stem+tips[place]+mark)+(voice?dot(10,-8,c,3.4):'')
+}
+function ring(v,c){
+ if(style==='carved')return notch(v,c===ink?stoneInk:c)
+ if(style==="wildleaf")return seed(v,c===ink?green:c)
+ const [x,y,u,w]=vowels[v]
+ const twin=paired(v)?path('M'+(x-5)+' 0h10'):''
+ const inside=central(v,c)||(u==null?path('M'+(x-5)+' '+y+'h10')+twin:path('M'+x+' '+y+'L'+u+' '+w)+dot(u,w,c,4))
+ return '<g stroke="'+c+'"><circle r="23"/>'+inside+'</g>'
+}
+function glyph(a,v,b,highlight=false){
+ a=phones(a)
+ b=phones(b)
+ if(style==="wildleaf"){
+   const c=highlight?'#bf4a23':green
+   return canopy(a,1,c)+canopy(b,-1,c)+seed(v,highlight?'#007c78':green)
+ }
+ function row(seq,side){
+ if(!seq)return ''
+ const w=(seq.length-1)*16
+ const offset=style==='carved'?(w?'0 -20':(side*10)+' -20'):'0 -23'
+ return '<g transform="scale(1 '+side+') translate('+offset+')">'+(w?path('M-'+w+' 0H'+w):'')+[...seq].map((s,i)=>'<g transform="translate('+(i*32-w)+' 0)">'+branch(s,highlight?'#bf4a23':ink)+'</g>').join('')+'</g>'
+ }
+ return row(a,1)+row(b,-1)+ring(v,highlight?'#007c78':ink)
+}
+function svg(body,box=style==="wildleaf"?'-78 -81 156 162':'-66 -70 132 140'){
+ const pen=style==='carved'?'stroke="#38271c" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="square"':'stroke="'+ink+'" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"'
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'" fill="none" '+pen+'>'+body+'</svg>'
+}
+function label(s){
+ const [code,example]=key[s]
+ return '<b>/'+s+'/</b><em>'+example+'</em><small>'+code+'</small>'
+}
+const vowelNote=$('vowelNote').textContent
+function choose(name){
+ style=name
+ document.body.classList.toggle('floral',style==='wildleaf')
+ document.body.classList.toggle('stone',style==='carved')
+ for(const [id,value] of Object.entries({classic:'orbital',leaf:'wildleaf',cut:'carved'})){
+   $(id).setAttribute('aria-pressed',style===value)
+ }
+ $('vowelNote').textContent=style==='carved'?'A notch extends left for front vowels and right for back vowels. A cut across the middle marks /ʌ/. The tip turns up for high vowels, stays straight for mid vowels and turns down for low vowels. A sloping cut ends in a dot for a glide.':vowelNote
+ $('description').textContent={
+   carved:'One diagonal cut holds the vowel. A notch names its sound. Dots beside the upright cuts add voicing.',
+   wildleaf:'Wildleaf scribes draw the vowel first, then grow shoots above it and roots below. A round seed beside a stem gives it voice.',
+   orbital:'Orbital uses straight stems and a central vowel ring. A dot beside a stem adds voicing.'
+ }[style]
+$('gallery').innerHTML=words.map(([word,a,v,b],i)=>'<button onclick="loadWord('+i+')">'+svg(glyph(a,v,b))+'<strong>'+word+'</strong><span>/'+a+v+b+'/</span></button>').join('')
+$('keys').innerHTML=Object.entries(sounds).map(([s,[place,kind]])=>'<article>'+svg(branch(s,ink),'-23 -46 46 52')+label(s)+place+'<br>'+kind+'</article>').join('')
+$('vowels').innerHTML=Object.keys(vowels).map(v=>'<article>'+svg(ring(v,ink),'-31 -31 62 62')+label(v)+'</article>').join('')
+ draw()
+ if(typeof displaySentence==='function')displaySentence()
+}
+const cs=['',...Object.keys(sounds)]
+$('controls').innerHTML=[['Onset',3,cs],['Vowel',1,Object.keys(vowels)],['Coda',4,cs]].map(([name,n,list])=>'<small>'+name+'</small><br>'+Array.from({length:n},(_,i)=>'<select aria-label="'+name+' '+(i+1)+'">'+list.map(s=>'<option value="'+s+'">'+(s?s+' · '+key[s][1]:'–')+'</option>').join('')+'</select>').join('')+'<br>').join('')
+const inputs=[...document.querySelectorAll('#controls select')]
+function loadWord(i){
+ const [,a,v,b]=words[i]
+ const pad=(seq,n)=>phones(seq).concat(Array(n).fill('')).slice(0,n)
+ const slots=[...pad(a,3),v,...pad(b,4)]
+ inputs.forEach((el,j)=>el.value=slots[j].trim())
+
+ draw()
+}
+function draw(){
+ const values=inputs.map(el=>el.value),a=values.slice(0,3).filter(Boolean),v=values[3],b=values.slice(4).filter(Boolean)
+ $('preview').innerHTML=svg(glyph(a,v,b,$('color').checked))+'<center><strong>/'+a.join('')+v+b.join('')+'/</strong><small>'+[...a,v,...b].map(s=>key[s][0]).join(' ')+'</small></center>'
+ $('tip').textContent=[...a,...b].filter((s,i,arr)=>arr.indexOf(s)==i).map(s=>{const [p,m,d]=sounds[s];return '/'+s+'/ '+(d?'voiced ':'voiceless ')+m+' ('+p+')'}).join(' · ')
+}
+document.onchange=draw
+loadWord(5)
+const initial=location.hash.slice(1)
+choose(['orbital','wildleaf','carved'].includes(initial)?initial:'carved')
+</script>
+<script src="dictionary.js"></script>
+<script src="translator.js"></script>
+<script src="jump.js"></script></html>
+
+
