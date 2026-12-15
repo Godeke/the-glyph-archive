@@ -20,3 +20,12 @@ a:focus-visible{outline:3px solid #be7538;outline-offset:2px}
 @media(max-width:840px){.jump{gap:10px}.jump .site-state{display:none}.jump .jump-links{gap:15px}.jump>a span{display:none}}
 @media(max-width:620px){.jump{font-size:14px;padding:0 8px}.jump .jump-links{gap:14px}.jump img{width:24px}.jump-links a{padding:13px 0 10px}.passing{align-items:flex-start}.jump~* [id]{scroll-margin-top:0}}
 @media print{.jump,.passing{display:none!important}main select{background-image:none!important;padding-right:0!important}}
+.script-samples{grid-template-columns:repeat(3,minmax(0,1fr))}
+.script-samples svg{height:120px;max-width:100%}
+.script-samples h3{font:normal 23px Georgia;margin:6px 0}
+.script-samples p{margin:0 auto;max-width:28ch}
+@media(max-width:640px){
+ .script-samples{grid-template-columns:1fr}
+ .script-samples article{display:flex;align-items:center;text-align:left;padding:8px 16px;gap:14px}
+ .script-samples svg{width:70px;height:100px;flex:none;margin:0}
+}
