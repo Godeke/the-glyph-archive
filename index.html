@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="seal.svg"><title>The Glyph Archive · A puzzle hunt in four chapters</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="seal.svg"><title>The Glyph Archive · A puzzle hunt in five chapters</title>
 <link rel="stylesheet" href="archive.css">
 <style>
 *{box-sizing:border-box}
@@ -62,18 +62,24 @@ footer .bottom{border:none;padding:0;color:inherit}
 section{scroll-margin-top:85px;padding:28px 0}.heading{gap:8px}.count{font-size:13px}.count i{max-width:10px}#guide .wrap{grid-template-columns:1fr}.grid{gap:12px}
 }
 @media(max-width:540px){.grid{grid-template-columns:1fr}.count{gap:4px;flex-direction:column-reverse}h3{font-size:27px}.cover{aspect-ratio:2.1}.tools{gap:12px;font-size:13px}.copy{padding:16px}.hero{background-position:center,74% bottom}}
+.card[data-slug="beacon"]{grid-column:1/-1}
+@media(min-width:700px){
+ .card[data-slug="beacon"]{flex-direction:row}
+ .card[data-slug="beacon"] .cover{width:40%;aspect-ratio:auto;object-fit:contain;background:#0b2735}
+ .card[data-slug="beacon"] .copy{padding:24px}
+}
 </style>
 <header id="mast"><div class="wrap"><a class="brand" href="./"><img src="seal.svg" alt="">The Glyph Archive</a>
 <nav class="tools"><a href="#puzzles">Puzzles</a><a href="#guide">How to play</a><a href="workshop.html">Workshop</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap"><small>A phonetic puzzle hunt</small>
-<h1>Three scripts.<br><em>Four mysteries.</em></h1>
+<h1>Three scripts.<br><em>Five mysteries.</em></h1>
 <p>Decode a merchant’s ledger, a keeper’s field notes and a signal from the stars.</p>
 <a id="begin" class="cta" href="ferry.html">Start The Last Ferry</a></div></div>
-<section id="puzzles"><div class="wrap"><div class="heading"><h2>The puzzles</h2><div class="count"><span id="ticks"></span><span id="score">0 of 4 solved</span></div></div>
-<div class="grid"><a class="card" data-slug="ferry" href="ferry.html"><img class="cover" alt="" src="ferry.svg"><div class="copy"><div class="meta"><span>Orbital</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="" style="height:8px"></b><b class="" style="height:11px"></b><b class="" style="height:14px"></b></i>Introductory</span></div><h3>The Last Ferry</h3><p>Compare a merchant’s ledger with a schoolchild’s sums before the ferry sails.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a><a class="card" data-slug="glasshouse" href="glasshouse.html"><img class="cover" alt="" src="glasshouse.svg"><div class="copy"><div class="meta"><span>Wildleaf</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="on" style="height:8px"></b><b class="" style="height:11px"></b><b class="" style="height:14px"></b></i>Intermediate</span></div><h3>The Glasshouse Cipher</h3><p>Restore a keeper’s field guide and follow a trail of eight mysterious plaques.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a><a class="card" data-slug="mason" href="mason.html"><img class="cover" alt="" src="mason.svg"><div class="copy"><div class="meta"><span>Carved</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="on" style="height:8px"></b><b class="on" style="height:11px"></b><b class="" style="height:14px"></b></i>Advanced</span></div><h3>The False Mason</h3><p>Rebuild a mountain gate. One of the eleven inscriptions is a forgery.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a><a class="card" data-slug="signal" href="signal.html"><img class="cover" alt="" src="signal.svg"><div class="copy"><div class="meta"><span>All scripts</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="on" style="height:8px"></b><b class="on" style="height:11px"></b><b class="on" style="height:14px"></b></i>Expert</span></div><h3>The Threefold Signal</h3><p>Reunite three scattered records of a transmission from the hill observatories.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a></div></div></section>
+<section id="puzzles"><div class="wrap"><div class="heading"><h2>The puzzles</h2><div class="count"><span id="ticks"></span><span id="score">0 of 5 solved</span></div></div>
+<div class="grid"><a class="card" data-slug="ferry" href="ferry.html"><img class="cover" alt="" src="ferry.svg"><div class="copy"><div class="meta"><span>Orbital</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="" style="height:8px"></b><b class="" style="height:11px"></b><b class="" style="height:14px"></b></i>Introductory</span></div><h3>The Last Ferry</h3><p>Compare a merchant’s ledger with a schoolchild’s sums before the ferry sails.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a><a class="card" data-slug="glasshouse" href="glasshouse.html"><img class="cover" alt="" src="glasshouse.svg"><div class="copy"><div class="meta"><span>Wildleaf</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="on" style="height:8px"></b><b class="" style="height:11px"></b><b class="" style="height:14px"></b></i>Intermediate</span></div><h3>The Glasshouse Cipher</h3><p>Restore a keeper’s field guide and follow a trail of eight mysterious plaques.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a><a class="card" data-slug="mason" href="mason.html"><img class="cover" alt="" src="mason.svg"><div class="copy"><div class="meta"><span>Carved</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="on" style="height:8px"></b><b class="on" style="height:11px"></b><b class="" style="height:14px"></b></i>Advanced</span></div><h3>The False Mason</h3><p>Rebuild a mountain gate. One of the eleven inscriptions is a forgery.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a><a class="card" data-slug="signal" href="signal.html"><img class="cover" alt="" src="signal.svg"><div class="copy"><div class="meta"><span>All scripts</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="on" style="height:8px"></b><b class="on" style="height:11px"></b><b class="on" style="height:14px"></b></i>Expert</span></div><h3>The Threefold Signal</h3><p>Reunite three scattered records of a transmission from the hill observatories.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a><a class="card" data-slug="beacon" href="beacon.html"><img class="cover" alt="" src="beacon.svg"><div class="copy"><div class="meta"><span>All scripts</span><span class="rating"><i aria-hidden="true"><b class="on" style="height:5px"></b><b class="on" style="height:8px"></b><b class="on" style="height:11px"></b><b class="on" style="height:14px"></b></i>Metapuzzle</span></div><h3>The Ninth Light</h3><p>Bring the four answers to the lighthouse. Nine scrambled lenses stand between the ferry and the harbour.</p><div class="bottom"><span class="action">Play puzzle</span><span class="state"></span></div></div></a></div></div></section>
 <section id="guide"><div class="wrap"><h2>How to play</h2>
-<div><details open><summary>Where should I start?</summary><p>Try The Last Ferry first. Each puzzle gives you everything you need, and the puzzles get harder as you go. All four are open from the start.</p></details>
+<div><details open><summary>Where should I start?</summary><p>Try The Last Ferry first. The first four puzzles can be solved independently and get harder as you go. Keep your answers for The Ninth Light, the final metapuzzle.</p></details>
 <details><summary>What if I get stuck?</summary><p>Use Hints in the puzzle header. Reveal one at a time, or open the full solution at the end if you want to see every deduction.</p></details>
 <details><summary>Will my progress be saved?</summary><p>Answers, notes and placements stay in this browser when local storage is available. Return on this device to pick up where you left off. Clearing site data erases your progress.</p></details>
 <details><summary>What’s in the workshop?</summary><p>The <a href="workshop.html">workshop</a> translates English into all three scripts and lets you design individual glyphs. It reveals the writing systems, so save it for later if you want to decipher them yourself.</p></details></div></div></section>
@@ -87,12 +93,12 @@ function updateArchive(){
  let state={}
  try{state=JSON.parse(localStorage.getItem('archive:'+card.dataset.slug))||{}}catch{}
  if(state.done)solved++
- else if(state.time&&(!latest||state.time>latest.time))latest={card,time:state.time}
+ else if((card.dataset.slug!=='beacon'||solved===4)&&state.time&&(!latest||state.time>latest.time))latest={card,time:state.time}
  else if(!first)first=card
  card.querySelector('.state').textContent=state.done?'Solved':state.time?'In progress':''
  card.querySelector('.action').textContent=state.done?'Revisit puzzle':state.time?'Continue puzzle':'Play puzzle'
  }
- document.getElementById('score').textContent=solved+' of 4 solved'
+ document.getElementById('score').textContent=solved+' of '+cards.length+' solved'
  document.getElementById('ticks').innerHTML=cards.map((_,i)=>'<i class="'+(i<solved?'filled':'')+'"></i>').join('')
  const target=latest?.card||first
  const start=document.getElementById('begin')

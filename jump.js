@@ -28,7 +28,7 @@
  if(!bar)return
  const {game,submit,feedback,success}=bar.dataset
  const key='archive:'+game
- const own=game==='ferry'||game==='glasshouse'
+ const own=['ferry','glasshouse','beacon'].includes(game)
  const fields=[...document.querySelectorAll('main input,main select')]
  const status=bar.querySelector('.site-state')
  let state={}

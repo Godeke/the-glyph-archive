@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="background:#0b2735" viewBox="0 0 720 300" aria-hidden="true">
+<defs>
+<radialGradient id="sky"><stop stop-color="#447c7b"/><stop offset="1" stop-color="#0b2735"/></radialGradient>
+<linearGradient id="beam"><stop stop-color="#ffe8a6" stop-opacity="0"/><stop offset="1" stop-color="#ffe8a6" stop-opacity=".85"/></linearGradient>
+<g id="ray"><path d="M0 48L360 123V131L0 174Z" fill="url(#beam)"/><path d="M0 95L360 127L0 136" fill="#ffe8a6" opacity=".24"/></g>
+<g id="tick" stroke="#f8d793"><path d="M360 22v19M354 30h12"/><circle cx="360" cy="50" r="2" fill="#fff1bd"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h720v300H0z"/>
+<g stroke="#f8d793" fill="none" opacity=".62"><circle cx="360" cy="150" r="119"/><circle cx="360" cy="150" r="111"/><circle cx="360" cy="150" r="82"/><path d="M45 70h6m-3-3v6m500-29h8m-4-4v8M165 39h10m-5-5v10m447 21h7m-3-4v8"/></g>
+<use href="#tick"/><use href="#tick" transform="rotate(40 360 150)"/><use href="#tick" transform="rotate(80 360 150)"/><use href="#tick" transform="rotate(120 360 150)"/><use href="#tick" transform="rotate(160 360 150)"/><use href="#tick" transform="rotate(200 360 150)"/><use href="#tick" transform="rotate(240 360 150)"/><use href="#tick" transform="rotate(280 360 150)"/><use href="#tick" transform="rotate(320 360 150)"/>
+<use href="#ray"/><use href="#ray" transform="translate(720) scale(-1 1)"/>
+<path fill="#12303c" d="M0 163l95 30 47-9 102 35 183 5 152-33 39 1 102-37v145H0Z"/>
+<path fill="#296064" d="M0 219h720v81H0z"/>
+<path stroke="#d5bc83" stroke-width="2" d="M20 240h134m14 0h40m-150 18h54m60 17h95m233-37h86m10 0h97m-147 22h102m-193 19h54"/>
+<path fill="#0b2231" d="M185 265l85-26 21-25 45-9 8-61h32l11 68 32 3 40 29 90 27Z"/>
+<path fill="#ffe6b0" d="M334 211l10-65h20l-4 50-19 9zm11-97h30v25h-30z"/>
+<path fill="#112937" d="M330 114l30-20 30 20zm2 25h56v8h-56zm22 24h6v13h-6z"/>
+<path stroke="#102634" stroke-width="4" d="M360 86v15m-8 12v26m16-26v26"/>
+<circle fill="#fff8cf" cx="360" cy="126" r="12"/>
+</svg>
