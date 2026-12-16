@@ -30,6 +30,11 @@
  const key='archive:'+game
  const own=['ferry','glasshouse','beacon'].includes(game)
  const fields=[...document.querySelectorAll('main input,main select')]
+ if(game==='ferry'){
+   const slots=fields.slice()
+   fields.forEach((field,i)=>{slots[field.dataset.slot??i]=field})
+   fields.splice(0,fields.length,...slots)
+ }
  const status=bar.querySelector('.site-state')
  let state={}
  function reflect(){status.textContent=state.done?'Solved':state.time?'Progress saved':''}
